@@ -1,0 +1,191 @@
+JUSE VITOR
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas tarefas — J.vitor</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: Arial, sans-serif;
+      color: #172033;
+      background: #f1f4fa;
+    }
+
+    main {
+      max-width: 500px;
+      margin: auto;
+      padding: 24px 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 28px #15264a18;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+    }
+
+    .dono {
+      margin: 0;
+      color: #667085;
+      font-size: 14px;
+    }
+
+    .linha {
+      display: flex;
+      gap: 8px;
+    }
+
+    #entrada {
+      flex: 1;
+      min-width: 0;
+      padding: 13px;
+      font-size: 16px;
+      border: 1px solid #cbd2df;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      background: #315efb;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    li span {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    li.feita span {
+      color: #8991a1;
+      text-decoration: line-through;
+    }
+
+    .apagar {
+      background: #e5484d;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Logo de checklist">
+        <rect width="120" height="120" rx="27" fill="#142653"/>
+        <rect x="29" y="22" width="62" height="76" rx="10" fill="white"/>
+        <rect x="43" y="17" width="34" height="12" rx="6" fill="#f2b84b"/>
+        <path d="M41 48l5 5 9-10" fill="none" stroke="#315efb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M41 67l5 5 9-10" fill="none" stroke="#315efb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M41 84l5 5 9-10" fill="none" stroke="#315efb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M62 49h17M62 68h17M62 85h17" stroke="#9aa6bd" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+
+      <h1>Minhas tarefas</h1>
+      <p class="dono">Criado por J.vitor</p>
+    </header>
+
+    <div class="linha">
+      <input id="entrada" placeholder="Escreva uma tarefa">
+      <button id="adicionar">Adicionar</button>
+    </div>
+
+    <ul id="lista"></ul>
+  </main>
+
+  <script>
+    const entrada = document.getElementById("entrada");
+    const lista = document.getElementById("lista");
+    let tarefas = JSON.parse(localStorage.getItem("tarefas") || "[]");
+
+    function salvar() {
+      localStorage.setItem("tarefas", JSON.stringify(tarefas));
+      mostrar();
+    }
+
+    function mostrar() {
+      lista.innerHTML = "";
+
+      tarefas.forEach((tarefa, indice) => {
+        const item = document.createElement("li");
+        if (tarefa.feita) item.classList.add("feita");
+
+        const check = document.createElement("input");
+        check.type = "checkbox";
+        check.checked = tarefa.feita;
+        check.onchange = () => {
+          tarefas[indice].feita = check.checked;
+          salvar();
+        };
+
+        const texto = document.createElement("span");
+        texto.textContent = tarefa.nome;
+
+        const apagar = document.createElement("button");
+        apagar.textContent = "Apagar";
+        apagar.className = "apagar";
+        apagar.onclick = () => {
+          tarefas.splice(indice, 1);
+          salvar();
+        };
+
+        item.append(check, texto, apagar);
+        lista.appendChild(item);
+      });
+    }
+
+    document.getElementById("adicionar").onclick = () => {
+      const nome = entrada.value.trim();
+      if (!nome) return;
+
+      tarefas.push({ nome: nome, feita: false });
+      entrada.value = "";
+      salvar();
+    };
+
+    entrada.onkeydown = evento => {
+      if (evento.key === "Enter") {
+        document.getElementById("adicionar").click();
+      }
+    };
+
+    mostrar();
+  </script>
+</body>
+</html>
