@@ -1,191 +1,309 @@
 JUSE VITOR
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Minhas tarefas — J.vitor</title>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Minhas tarefas — J.vitor</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+ <style>
+ * { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      padding: 24px 16px;
-      font-family: Arial, sans-serif;
-      color: #172033;
-      background: #f1f4fa;
-    }
+ :root {
+ --blue: #315efb;
+ --navy: #142653;
+ --ink: #172033;
+ --muted: #667085;
+ --line: #e5eaf3;
+ color-scheme: light;
+ }
 
-    main {
-      max-width: 500px;
-      margin: auto;
-      padding: 24px 20px;
-      background: white;
-      border-radius: 20px;
-      box-shadow: 0 8px 28px #15264a18;
-    }
+ body {
+ margin: 0;
+ font-family: system-ui, sans-serif;
+ color: var(--ink);
+ background: #f3f6fc;
+ }
 
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+ button, input, select { font: inherit; }
+ button { cursor: pointer; }
+ button:focus-visible, input:focus-visible, select:focus-visible {
+ outline: 3px solid #aab9ff;
+ outline-offset: 2px;
+ }
 
-    .logo {
-      width: 118px;
-      height: 118px;
-      margin: 0 auto 12px;
-      display: block;
-    }
+ .wrap { max-width: 850px; margin: auto; padding: 28px 20px 55px; }
+ .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+ .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.02em; }
+ .logo { width: 44px; height: 44px; flex: none; }
+ .brand small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: 0; }
 
-    h1 {
-      margin: 0 0 6px;
-      font-size: 25px;
-    }
+ .hero { background: var(--navy); border-radius: 23px; padding: 28px; color: white; position: relative; overflow: hidden; }
+ .hero::after { content: ''; position: absolute; right: -40px; top: -85px; width: 210px; height: 210px; border-radius: 50%; border: 38px solid #ffffff0b; pointer-events: none; }
+ .hero .eyebrow { font-size: 13px; color: #afc2ff; margin: 0 0 10px; }
+ .hero h1 { font-size: clamp(27px, 5vw, 39px); letter-spacing: -1px; line-height: 1.12; margin: 0 0 10px; }
+ .hero p { margin: 0; color: #d9e2ff; line-height: 1.5; font-size: 15px; }
 
-    .dono {
-      margin: 0;
-      color: #667085;
-      font-size: 14px;
-    }
+ .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+ .stat, .panel { background: #fff; border: 1px solid #e5eaf3; box-shadow: 0 5px 20px #1c32600a; border-radius: 16px; }
+ .stat { padding: 17px; }
+ .stat strong { display: block; font-size: 25px; line-height: 1.2; }
+ .stat span { font-size: 12px; color: var(--muted); }
+ .panel { padding: 24px; }
+ .panelhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+ .panelhead h2 { font-size: 21px; letter-spacing: -.4px; margin: 0; }
+ .panelhead p { font-size: 13px; color: var(--muted); margin: 5px 0 0; }
 
-    .linha {
-      display: flex;
-      gap: 8px;
-    }
+ .add { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+ .field { min-width: 0; border: 1px solid #d7dfed; border-radius: 11px; padding: 12px 13px; background: #fff; color: var(--ink); font-size: 15px; }
+ .field::placeholder { color: #8792a5; }
+ .primary { border: 0; border-radius: 11px; padding: 12px 17px; background: var(--blue); color: #fff; font-weight: 600; }
+ .primary:hover { background: #214bd9; }
+ .options { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+ .options .field { font-size: 13px; padding: 9px 10px; color: #56647c; }
+ .options label { display: flex; align-items: center; gap: 5px; color: #667085; font-size: 12px; }
 
-    #entrada {
-      flex: 1;
-      min-width: 0;
-      padding: 13px;
-      font-size: 16px;
-      border: 1px solid #cbd2df;
-      border-radius: 10px;
-    }
+ .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--line); margin-top: 25px; overflow-x: auto; }
+ .tab { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font-size: 13px; padding: 10px 4px; margin-right: 12px; white-space: nowrap; }
+ .tab.active { border-color: var(--blue); color: var(--blue); font-weight: 700; }
+ .list { list-style: none; margin: 0; padding: 0; }
+ .task { display: flex; align-items: flex-start; gap: 12px; padding: 17px 0; border-bottom: 1px solid #edf0f6; }
+ .task:last-child { border: 0; }
+ .check { appearance: none; margin: 3px 0 0; width: 20px; height: 20px; border: 2px solid #b7c2d6; border-radius: 6px; flex: none; cursor: pointer; }
+ .check:checked { background: var(--blue); border-color: var(--blue); }
+ .check:checked::after { content: '✓'; display: block; text-align: center; color: white; font-weight: bold; font-size: 15px; line-height: 17px; }
+ .task-body { flex: 1; min-width: 0; }
+ .task-name { display: block; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+ .done .task-name { color: #9aa4b5; text-decoration: line-through; }
+ .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; }
+ .pill { border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 600; background: #eef2fc; color: #52617f; }
+ .pill.high { background: #fff0ed; color: #b84d42; }
+ .pill.low { background: #e9f7f0; color: #397c5c; }
+ .date { font-size: 11px; color: #7b8799; }
+ .remove { border: 0; background: none; color: #8995aa; font-size: 20px; line-height: 1; padding: 0 5px; }
+ .remove:hover { color: #cf3e48; }
+ .empty { text-align: center; padding: 35px 10px; color: var(--muted); font-size: 14px; }
+ .note { text-align: center; font-size: 12px; line-height: 1.5; color: #7c899d; margin: 18px 3px 0; }
 
-    button {
-      padding: 12px;
-      border: 0;
-      border-radius: 10px;
-      color: white;
-      background: #315efb;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    ul {
-      padding: 0;
-      list-style: none;
-    }
-
-    li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid #edf0f5;
-    }
-
-    li span {
-      flex: 1;
-      overflow-wrap: anywhere;
-    }
-
-    li.feita span {
-      color: #8991a1;
-      text-decoration: line-through;
-    }
-
-    .apagar {
-      background: #e5484d;
-    }
-  </style>
+ @media (max-width: 480px) {
+ .wrap { padding: 20px 16px 40px; }
+ .top { margin-bottom: 24px; }
+ .hero { padding: 24px; }
+ .stat { padding: 13px 11px; }
+ .stat strong { font-size: 21px; }
+ .panel { padding: 19px 16px; }
+ .options label { flex: 1; }
+ .options input { min-width: 0; max-width: 155px; }
+ }
+ </style>
 </head>
-
 <body>
-  <main>
-    <header>
-      <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Logo de checklist">
-        <rect width="120" height="120" rx="27" fill="#142653"/>
-        <rect x="29" y="22" width="62" height="76" rx="10" fill="white"/>
-        <rect x="43" y="17" width="34" height="12" rx="6" fill="#f2b84b"/>
-        <path d="M41 48l5 5 9-10" fill="none" stroke="#315efb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M41 67l5 5 9-10" fill="none" stroke="#315efb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M41 84l5 5 9-10" fill="none" stroke="#315efb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M62 49h17M62 68h17M62 85h17" stroke="#9aa6bd" stroke-width="4" stroke-linecap="round"/>
-      </svg>
+ <main class="wrap">
+ <header class="top">
+ <div class="brand">
+ <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Logo de checklist">
+ <rect width="120" height="120" rx="27" fill="#142653"/>
+ <rect x="29" y="22" width="62" height="76" rx="10" fill="white"/>
+ <rect x="43" y="17" width="34" height="12" rx="6" fill="#f2b84b"/>
+ <path d="M41 48l5 5 9-10M41 67l5 5 9-10M41 84l5 5 9-10" fill="none" stroke="#315efb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M62 49h17M62 68h17M62 85h17" stroke="#9aa6bd" stroke-width="4" stroke-linecap="round"/>
+ </svg>
+ <div>Minhas tarefas<small>Criado por J.vitor</small></div>
+ </div>
+ </header>
 
-      <h1>Minhas tarefas</h1>
-      <p class="dono">Criado por J.vitor</p>
-    </header>
+ <section class="hero">
+ <p class="eyebrow">UM PASSO DE CADA VEZ</p>
+ <h1>Seu dia, mais organizado.</h1>
+ <p>Um espaço simples para planejar o que importa e acompanhar suas conquistas.</p>
+ </section>
 
-    <div class="linha">
-      <input id="entrada" placeholder="Escreva uma tarefa">
-      <button id="adicionar">Adicionar</button>
-    </div>
+ <section class="stats" aria-label="Resumo das tarefas">
+ <div class="stat"><strong id="total">0</strong><span>Total de tarefas</span></div>
+ <div class="stat"><strong id="pending">0</strong><span>Pendentes</span></div>
+ <div class="stat"><strong id="completed">0</strong><span>Concluídas</span></div>
+ </section>
 
-    <ul id="lista"></ul>
-  </main>
+ <section class="panel">
+ <div class="panelhead">
+ <div>
+ <h2>Minha lista</h2>
+ <p>Organize tudo em um só lugar.</p>
+ </div>
+ </div>
 
-  <script>
-    const entrada = document.getElementById("entrada");
-    const lista = document.getElementById("lista");
-    let tarefas = JSON.parse(localStorage.getItem("tarefas") || "[]");
+ <p id="storage-error" role="alert" hidden style="color:#b42318;font-size:14px"></p>
 
-    function salvar() {
-      localStorage.setItem("tarefas", JSON.stringify(tarefas));
-      mostrar();
-    }
+ <form id="form">
+ <div class="add">
+ <input class="field" id="title" aria-label="Nome da tarefa" placeholder="O que você precisa fazer?" maxlength="150" required>
+ <button class="primary" type="submit">+ Adicionar</button>
+ </div>
+ <div class="options">
+ <select id="category" class="field" aria-label="Categoria">
+ <option>Geral</option>
+ <option>Trabalho</option>
+ <option>Pessoal</option>
+ </select>
+ <select id="priority" class="field" aria-label="Prioridade">
+ <option>Normal</option>
+ <option>Alta</option>
+ <option>Baixa</option>
+ </select>
+ <label>Prazo <input id="date" class="field" type="date" aria-label="Prazo"></label>
+ </div>
+ </form>
 
-    function mostrar() {
-      lista.innerHTML = "";
+ <div class="tabs" role="group" aria-label="Filtrar tarefas">
+ <button class="tab active" type="button" data-filter="all" aria-pressed="true">Todas</button>
+ <button class="tab" type="button" data-filter="pending" aria-pressed="false">Pendentes</button>
+ <button class="tab" type="button" data-filter="done" aria-pressed="false">Concluídas</button>
+ </div>
 
-      tarefas.forEach((tarefa, indice) => {
-        const item = document.createElement("li");
-        if (tarefa.feita) item.classList.add("feita");
+ <ul class="list" id="list"></ul>
+ <div class="empty" id="empty" hidden>Nenhuma tarefa por aqui. Que tal adicionar uma?</div>
+ </section>
 
-        const check = document.createElement("input");
-        check.type = "checkbox";
-        check.checked = tarefa.feita;
-        check.onchange = () => {
-          tarefas[indice].feita = check.checked;
-          salvar();
-        };
+ <p class="note">Suas tarefas ficam salvas neste navegador e neste aparelho.</p>
+ </main>
 
-        const texto = document.createElement("span");
-        texto.textContent = tarefa.nome;
+ <script>
+ const $ = id => document.getElementById(id);
+ let tasks = [];
+ let filter = 'all';
+ let storageReady = true;
 
-        const apagar = document.createElement("button");
-        apagar.textContent = "Apagar";
-        apagar.className = "apagar";
-        apagar.onclick = () => {
-          tarefas.splice(indice, 1);
-          salvar();
-        };
+ function showStorageError() {
+ storageReady = false;
+ $('storage-error').hidden = false;
+ $('storage-error').textContent = 'Não foi possível acessar suas tarefas salvas. Verifique as configurações do navegador e recarregue a página. Nada foi apagado pelo aplicativo.';
+ $('form').querySelectorAll('input, select, button').forEach(el => el.disabled = true);
+ }
 
-        item.append(check, texto, apagar);
-        lista.appendChild(item);
-      });
-    }
+ function loadTasks() {
+ try {
+ const raw = localStorage.getItem('tarefas');
+ const saved = raw === null ? [] : JSON.parse(raw);
+ if (!Array.isArray(saved) || saved.some(t => !t || typeof t !== 'object' || typeof t.nome !== 'string')) {
+ throw new Error('Dados inválidos');
+ }
+ tasks = saved;
+ storageReady = true;
+ $('storage-error').hidden = true;
+ $('form').querySelectorAll('input, select, button').forEach(el => el.disabled = false);
+ render();
+ } catch (error) {
+ showStorageError();
+ }
+ }
 
-    document.getElementById("adicionar").onclick = () => {
-      const nome = entrada.value.trim();
-      if (!nome) return;
+ function saveTasks(next) {
+ if (!storageReady) return;
+ try {
+ localStorage.setItem('tarefas', JSON.stringify(next));
+ tasks = next;
+ render();
+ return true;
+ } catch (error) {
+ showStorageError();
+ return false;
+ }
+ }
 
-      tarefas.push({ nome: nome, feita: false });
-      entrada.value = "";
-      salvar();
-    };
+ function render() {
+ const count = tasks.filter(t => t.feita).length;
+ $('total').textContent = tasks.length;
+ $('pending').textContent = tasks.length - count;
+ $('completed').textContent = count;
+ const list = $('list');
+ list.replaceChildren();
+ let visible = 0;
 
-    entrada.onkeydown = evento => {
-      if (evento.key === "Enter") {
-        document.getElementById("adicionar").click();
-      }
-    };
+ tasks.forEach((t, i) => {
+ if ((filter === 'pending' && t.feita) || (filter === 'done' && !t.feita)) return;
+ visible++;
+ const li = document.createElement('li');
+ li.className = 'task' + (t.feita ? ' done' : '');
+ const check = document.createElement('input');
+ check.type = 'checkbox';
+ check.className = 'check';
+ check.checked = !!t.feita;
+ check.setAttribute('aria-label', 'Marcar ' + t.nome + ' como ' + (t.feita ? 'pendente' : 'concluída'));
+ check.addEventListener('change', () => saveTasks(tasks.map((item, index) => index === i ? {...item, feita: check.checked} : item)) || render());
 
-    mostrar();
-  </script>
+ const body = document.createElement('div');
+ body.className = 'task-body';
+ const title = document.createElement('span');
+ title.className = 'task-name';
+ title.textContent = t.nome;
+ const meta = document.createElement('div');
+ meta.className = 'meta';
+ const category = document.createElement('span');
+ category.className = 'pill';
+ category.textContent = t.categoria || 'Geral';
+ const priority = document.createElement('span');
+ const level = t.prioridade || 'Normal';
+ priority.className = 'pill ' + (level === 'Alta' ? 'high' : level === 'Baixa' ? 'low' : '');
+ priority.textContent = 'Prioridade ' + level.toLowerCase();
+ meta.append(category, priority);
+
+ if (t.prazo && /^\d{4}-\d{2}-\d{2}$/.test(t.prazo)) {
+ const date = document.createElement('span');
+ date.className = 'date';
+ const [y, m, d] = t.prazo.split('-');
+ date.textContent = 'Prazo: ' + d + '/' + m + '/' + y;
+ meta.append(date);
+ }
+
+ body.append(title, meta);
+ const remove = document.createElement('button');
+ remove.type = 'button';
+ remove.className = 'remove';
+ remove.textContent = '×';
+ remove.setAttribute('aria-label', 'Apagar ' + t.nome);
+ remove.addEventListener('click', () => saveTasks(tasks.filter((_, index) => index !== i)));
+ li.append(check, body, remove);
+ list.append(li);
+ });
+
+ $('empty').hidden = visible !== 0;
+ document.querySelectorAll('.tab').forEach(b => {
+ const active = b.dataset.filter === filter;
+ b.classList.toggle('active', active);
+ b.setAttribute('aria-pressed', String(active));
+ });
+ }
+
+ $('form').addEventListener('submit', e => {
+ e.preventDefault();
+ const name = $('title').value.trim();
+ if (!name) return;
+ const newTask = {
+ nome: name,
+ feita: false,
+ categoria: $('category').value,
+ prioridade: $('priority').value,
+ prazo: $('date').value
+ };
+ if (saveTasks([...tasks, newTask])) {
+ $('title').value = '';
+ $('date').value = '';
+ filter = 'all';
+ render();
+ $('title').focus();
+ }
+ });
+
+ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+ filter = b.dataset.filter;
+ render();
+ }));
+
+ window.addEventListener('storage', e => {
+ if (e.key === 'tarefas' || e.key === null) loadTasks();
+ });
+
+ loadTasks();
+ </script>
 </body>
 </html>
